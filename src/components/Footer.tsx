@@ -11,7 +11,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 sm:px-8 py-16 grid gap-12 md:grid-cols-5">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <span className="size-14 rounded-xl bg-background flex items-center justify-center p-2">
+            <span className="size-14 rounded-xl bg-white flex items-center justify-center p-2">
               <img src={logo.src} alt="Kiwi Hospitality logo" className="size-full object-contain" />
             </span>
             <div>

@@ -8,10 +8,18 @@ export const dict = {
       projects: "Projects",
       about: "About",
       contact: "Contact",
-      quote: "Get a Quote",
+      quote: "Enquiry",
     },
-    announce:
+    announce: [
       "Now booking weddings & corporate canteens for 2026 — call +977 9744620332",
+      "New service launched: Hospitality Outsourcing & Staff Training",
+      "We are ISO & HACCP compliant — quality you can trust",
+    ],
+    announceContact: [
+      "📞 +977 9744620332",
+      "✉ kiwihospitality5@gmail.com",
+      "📍 New Baneshwor-10, Kathmandu, Nepal",
+    ],
     common: {
       readMore: "Read more",
       learnMore: "Learn more",
@@ -61,7 +69,7 @@ export const dict = {
       aboutBody:
         "Incorporated under the Government of Nepal in 2024, Kiwi Hospitality and Management Service Pvt. Ltd. is a young, passionate team specialising in catering, canteen operations and full-service event management — anchored in Kathmandu, serving the nation.",
       servicesEyebrow: "What we do",
-      servicesTitle: "Hospitality, four delicious ways.",
+      servicesTitle: "Hospitality, six delicious ways.",
       ctaTitle: "Let's plan something delicious.",
       ctaBody:
         "Tell us about your next event, canteen contract, or celebration — we'll craft a tailored proposal within 24 hours.",
@@ -119,10 +127,18 @@ export const dict = {
       projects: "परियोजनाहरू",
       about: "हाम्रोबारे",
       contact: "सम्पर्क",
-      quote: "मूल्य लिनुहोस्",
+      quote: "सोधपुछ",
     },
-    announce:
+    announce: [
       "२०८२/८३ का विवाह र कर्पोरेट क्यान्टिनहरूका लागि बुकिङ खुला — फोन +९७७ ९७४४६२०३३२",
+      "नयाँ सेवा: आतिथ्य आउटसोर्सिङ र कर्मचारी तालिम सुरु",
+      "हामी ISO र HACCP अनुपालन गर्छौं — विश्वसनीय गुणस्तर",
+    ],
+    announceContact: [
+      "📞 +९७७ ९७४४६२०३३२",
+      "✉ kiwihospitality5@gmail.com",
+      "📍 न्यू बानेश्वर-१०, काठमाडौं, नेपाल",
+    ],
     common: {
       readMore: "थप पढ्नुहोस्",
       learnMore: "अझ जान्नुहोस्",
@@ -172,7 +188,7 @@ export const dict = {
       aboutBody:
         "नेपाल सरकारबाट २०८० मा दर्ता भएको किवी हस्पिटालिटी एण्ड म्यानेजमेन्ट सर्भिस प्रा. लि. क्याटरिङ, क्यान्टिन सञ्चालन र पूर्ण सेवा कार्यक्रम व्यवस्थापनमा विशेषज्ञता राख्ने युवा टोली हो।",
       servicesEyebrow: "हामी के गर्छौं",
-      servicesTitle: "आतिथ्य, चार स्वादिष्ट तरिकामा।",
+      servicesTitle: "आतिथ्य, छ स्वादिष्ट तरिकामा।",
       ctaTitle: "केही स्वादिष्ट योजना बनाऔं।",
       ctaBody:
         "तपाईंको आगामी कार्यक्रम वा क्यान्टिन बारे सुनाउनुहोस् — २४ घण्टाभित्र प्रस्ताव पठाउँछौं।",

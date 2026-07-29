@@ -12,7 +12,7 @@ export type ServicePackage = {
 };
 
 export type Service = {
-  slug: "canteen" | "catering" | "events" | "hospitality";
+  slug: "canteen" | "catering" | "events" | "hospitality" | "outsourcing" | "training";
   title: { en: string; ne: string };
   tagline: { en: string; ne: string };
   description: { en: string; ne: string };
@@ -259,6 +259,126 @@ export const services: Service[] = [
           { en: "P&L accountability", ne: "P&L जिम्मेवारी" },
           { en: "Quarterly business reviews", ne: "त्रैमासिक व्यवसाय समीक्षा" },
           { en: "Brand-aligned guest experience", ne: "ब्रान्ड-संग मेल खाने अनुभव" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "outsourcing",
+    title: { en: "Hospitality Outsourcing", ne: "आतिथ्य आउटसोर्सिङ" },
+    tagline: {
+      en: "Your operations, our expertise",
+      ne: "तपाईंको सञ्चालन, हाम्रो विशेषज्ञता",
+    },
+    description: {
+      en: "Outsource your entire hospitality operations — from kitchen staffing and housekeeping to front-desk management — and focus on your core business while we deliver five-star service standards.",
+      ne: "भान्सा कर्मचारी, हाउसकिपिङ र फ्रन्ट डेस्क व्यवस्थापनसम्म तपाईंको सम्पूर्ण आतिथ्य सञ्चालन आउटसोर्स गर्नुहोस् — तपाईं आफ्नो मुख्य व्यवसायमा ध्यान दिनुहोस्, हामी पाँच-तारा सेवा दिन्छौं।",
+    },
+    longDescription: {
+      en: "Running hospitality operations in-house is expensive, complex and distracting. Kiwi steps in as your white-label partner — we recruit, train and manage all F&B, housekeeping and front-of-house staff under your brand. You get consistent quality, lower overheads, and complete operational transparency with weekly KPI dashboards and monthly reviews.",
+      ne: "इन-हाउस आतिथ्य सञ्चालन महँगो, जटिल र ध्यान भटकाउने हुन्छ। किवीले तपाईंको व्हाइट-लेबल साझेदारका रूपमा F&B, हाउसकिपिङ र फ्रन्ट-अफ-हाउस कर्मचारी भर्ती, तालिम र व्यवस्थापन गर्छ — तपाईंको ब्रान्डमा। साप्ताहिक KPI ड्यासबोर्ड र मासिक समीक्षा।",
+    },
+    image: (management as any),
+    features: [
+      { en: "Full staff outsourcing (kitchen, service, housekeeping)", ne: "पूर्ण कर्मचारी आउटसोर्सिङ (भान्सा, सेवा, हाउसकिपिङ)" },
+      { en: "White-label under your brand", ne: "तपाईंको ब्रान्डमा व्हाइट-लेबल" },
+      { en: "Recruitment & background verification", ne: "भर्ती र पृष्ठभूमि जाँच" },
+      { en: "Weekly KPI dashboards", ne: "साप्ताहिक KPI ड्यासबोर्ड" },
+      { en: "Payroll & compliance management", ne: "पेरोल र अनुपालन व्यवस्थापन" },
+      { en: "Emergency replacement guarantee", ne: "आकस्मिक प्रतिस्थापन ग्यारेन्टी" },
+    ],
+    packages: [
+      {
+        name: { en: "Starter", ne: "स्टार्टर" },
+        price: "Rs. 80,000",
+        unit: "perMonth",
+        features: [
+          { en: "Up to 5 outsourced staff", ne: "५ सम्म आउटसोर्स कर्मचारी" },
+          { en: "Basic training included", ne: "आधारभूत तालिम समावेश" },
+          { en: "Monthly reporting", ne: "मासिक रिपोर्टिङ" },
+        ],
+      },
+      {
+        name: { en: "Business", ne: "व्यवसाय" },
+        price: "Rs. 200,000",
+        unit: "perMonth",
+        highlight: true,
+        features: [
+          { en: "10–25 outsourced staff", ne: "१०–२५ आउटसोर्स कर्मचारी" },
+          { en: "Advanced training & SOPs", ne: "उन्नत तालिम र SOP" },
+          { en: "Weekly KPI dashboard", ne: "साप्ताहिक KPI ड्यासबोर्ड" },
+          { en: "Dedicated account manager", ne: "समर्पित खाता प्रबन्धक" },
+        ],
+      },
+      {
+        name: { en: "Enterprise", ne: "इन्टरप्राइज" },
+        price: "Custom",
+        unit: "perMonth",
+        features: [
+          { en: "25+ staff across departments", ne: "२५+ कर्मचारी विभिन्न विभागमा" },
+          { en: "Full operational takeover", ne: "पूर्ण सञ्चालन अधिग्रहण" },
+          { en: "P&L shared model", ne: "P&L साझा मोडेल" },
+          { en: "Quarterly business reviews", ne: "त्रैमासिक व्यवसाय समीक्षा" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "training",
+    title: { en: "Hospitality Training", ne: "आतिथ्य तालिम" },
+    tagline: {
+      en: "Upskill your team, elevate your service",
+      ne: "तपाईंको टोलीलाई सिकाउनुहोस्, सेवा उन्नत गर्नुहोस्",
+    },
+    description: {
+      en: "Professional hospitality training programmes for hotels, restaurants and institutions — covering food safety, guest handling, kitchen management and service excellence.",
+      ne: "होटल, रेस्टुरेन्ट र संस्थाहरूका लागि व्यावसायिक आतिथ्य तालिम — खाद्य सुरक्षा, पाहुना व्यवहार, भान्सा व्यवस्थापन र सेवा उत्कृष्टता।",
+    },
+    longDescription: {
+      en: "Great hospitality starts with great people. Our certified trainers deliver hands-on workshops and long-term programmes covering HACCP food safety, front-of-house etiquette, kitchen brigade management, mixology, housekeeping standards and leadership development. We train on-site at your property or at our Kathmandu training centre — with practical assessments and certification on completion.",
+      ne: "उत्कृष्ट आतिथ्य उत्कृष्ट मानिसहरूबाट सुरु हुन्छ। हाम्रा प्रमाणित प्रशिक्षकहरूले HACCP खाद्य सुरक्षा, फ्रन्ट-अफ-हाउस शिष्टाचार, किचन ब्रिगेड व्यवस्थापन, मिक्सोलोजी, हाउसकिपिङ मापदण्ड र नेतृत्व विकास कभर गर्ने व्यावहारिक कार्यशाला प्रदान गर्छन्। हामी तपाईंको सम्पत्तिमा वा हाम्रो काठमाडौं तालिम केन्द्रमा तालिम दिन्छौं।",
+    },
+    image: (canteen as any),
+    features: [
+      { en: "HACCP food safety certification", ne: "HACCP खाद्य सुरक्षा प्रमाणीकरण" },
+      { en: "Front-of-house & guest handling", ne: "फ्रन्ट-अफ-हाउस र पाहुना व्यवहार" },
+      { en: "Kitchen brigade management", ne: "किचन ब्रिगेड व्यवस्थापन" },
+      { en: "Housekeeping standards", ne: "हाउसकिपिङ मापदण्ड" },
+      { en: "Leadership & soft skills", ne: "नेतृत्व र सफ्ट स्किल" },
+      { en: "Practical assessments & certification", ne: "व्यावहारिक मूल्याङ्कन र प्रमाणपत्र" },
+    ],
+    packages: [
+      {
+        name: { en: "Workshop", ne: "कार्यशाला" },
+        price: "Rs. 35,000",
+        unit: "perEvent",
+        features: [
+          { en: "1-day intensive workshop", ne: "१ दिने गहन कार्यशाला" },
+          { en: "Up to 20 participants", ne: "२० सम्म सहभागी" },
+          { en: "Training materials included", ne: "तालिम सामग्री समावेश" },
+        ],
+      },
+      {
+        name: { en: "Professional", ne: "व्यावसायिक" },
+        price: "Rs. 150,000",
+        unit: "perEvent",
+        highlight: true,
+        features: [
+          { en: "5-day comprehensive programme", ne: "५ दिने व्यापक कार्यक्रम" },
+          { en: "Hands-on kitchen & service drills", ne: "व्यावहारिक किचन र सेवा अभ्यास" },
+          { en: "HACCP certification", ne: "HACCP प्रमाणीकरण" },
+          { en: "Assessment & certificates", ne: "मूल्याङ्कन र प्रमाणपत्र" },
+        ],
+      },
+      {
+        name: { en: "Institutional", ne: "संस्थागत" },
+        price: "Custom",
+        unit: "perMonth",
+        features: [
+          { en: "Ongoing monthly training", ne: "निरन्तर मासिक तालिम" },
+          { en: "Custom curriculum design", ne: "अनुकूलित पाठ्यक्रम" },
+          { en: "On-site trainers", ne: "अन-साइट प्रशिक्षक" },
+          { en: "Quarterly progress reviews", ne: "त्रैमासिक प्रगति समीक्षा" },
         ],
       },
     ],

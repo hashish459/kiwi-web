@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-
 import { ArrowRight, Sparkles, Award, Users, UtensilsCrossed, CheckCircle2 } from "lucide-react";
 import { Testimonials } from "@/components/Testimonials";
 import { Partners } from "@/components/Partners";
@@ -15,8 +14,6 @@ import gWedding from "@/assets/project-wedding.jpg";
 import gFestival from "@/assets/project-festival.jpg";
 import gResort from "@/assets/project-resort.jpg";
 import gProjectCanteen from "@/assets/project-canteen.jpg";
-
-
 
 export default function HomePage() {
   const { lang, t } = useLang();
@@ -34,15 +31,15 @@ export default function HomePage() {
           preload="auto"
           poster={(hero as any).src || (hero as any)}
           aria-hidden="true"
-          className="absolute inset-0 size-full object-cover"
+          className="absolute inset-0 size-full object-cover z-0"
         >
           <source src="https://assets.mixkit.co/videos/43952/43952-720.mp4" type="video/mp4" />
           <source src="https://assets.mixkit.co/videos/4827/4827-720.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/65 to-foreground/35" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_color-mix(in_oklab,_var(--gold)_18%,_transparent),_transparent_60%)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/15 z-10" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_color-mix(in_oklab,_var(--gold)_12%,_transparent),_transparent_70%)] z-10" />
 
-        <div className="relative mx-auto max-w-7xl px-6 sm:px-8 py-24 w-full">
+        <div className="relative z-20 mx-auto max-w-7xl px-6 sm:px-8 py-24 w-full">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-background/15 backdrop-blur-md border border-background/20 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-background">
               <Sparkles className="size-3.5 text-gold" />
@@ -150,10 +147,10 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s) => (
               <Link key={s.slug}
-                href={`/services/${s.slug }`}
+                href={`/services/${s.slug}`}
                 className="group rounded-2xl overflow-hidden bg-card border border-border shadow-soft hover:shadow-elegant transition-smooth block"
               >
                 <div className="aspect-[4/3] overflow-hidden">

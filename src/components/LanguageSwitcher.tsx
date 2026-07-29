@@ -1,5 +1,4 @@
 "use client";
-import { Languages } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 
 export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
@@ -12,7 +11,6 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
       role="group"
       aria-label="Language"
     >
-      <Languages className="size-3.5 ml-2 text-muted-foreground" />
       {(["en", "ne"] as const).map((l) => (
         <button
           key={l}

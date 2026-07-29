@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+
 import logo from "@/assets/logo.png";
 
 export function Navbar() {
@@ -65,9 +66,10 @@ export function Navbar() {
             </Link>
           ))}
           <div className="ml-2"><LanguageSwitcher /></div>
+
           <Link
             href="/contact"
-            className="ml-2 inline-flex items-center rounded-full bg-gradient-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-smooth"
+            className="ml-2 inline-flex items-center rounded-full bg-gradient-gold px-5 py-2.5 text-sm font-semibold text-gold-foreground shadow-soft hover:shadow-elegant hover:-translate-y-0.5 transition-smooth"
           >
             {t.nav.quote}
           </Link>
@@ -75,6 +77,7 @@ export function Navbar() {
 
         <div className="md:hidden flex items-center gap-2">
           <LanguageSwitcher compact />
+
           <button
             className="p-2 rounded-lg text-foreground hover:bg-muted transition-smooth"
             onClick={() => setOpen((v) => !v)}
@@ -103,7 +106,7 @@ export function Navbar() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex justify-center items-center rounded-full bg-gradient-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-soft"
+              className="mt-2 inline-flex justify-center items-center rounded-full bg-gradient-gold px-5 py-3 text-sm font-semibold text-gold-foreground shadow-soft"
             >
               {t.nav.quote}
             </Link>
@@ -113,4 +116,3 @@ export function Navbar() {
     </header>
   );
 }
-

@@ -89,8 +89,8 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      {/* HIGHLIGHT METRICS STRIP */}
-      <section className="border-y border-border bg-card shadow-soft">
+      {/* HIGHLIGHT METRICS STRIP (Sticky to top while scrolling) */}
+      <section className="sticky top-16 sm:top-20 z-30 border-y border-border bg-card/95 backdrop-blur-xl shadow-sm transition-all duration-300">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 py-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
           {[
             { v: "500+", l: lang === "ne" ? "सम्पन्न कार्यक्रम" : "Projects & Events Delivered", icon: Award },

@@ -56,13 +56,12 @@ export function AnnouncementBar() {
           {announcements.map((slide, i) => (
             <div
               key={i}
-              className={`absolute inset-0 flex items-center justify-center gap-1.5 px-2 transition-all duration-500 ease-in-out ${
-                i === index
+              className={`absolute inset-0 flex items-center justify-center gap-1.5 px-2 transition-all duration-500 ease-in-out ${i === index
                   ? "opacity-100 translate-y-0"
                   : i < index || (index === 0 && i === total - 1 && i !== 0)
-                  ? "opacity-0 -translate-y-full"
-                  : "opacity-0 translate-y-full"
-              }`}
+                    ? "opacity-0 -translate-y-full"
+                    : "opacity-0 translate-y-full"
+                }`}
               aria-hidden={i !== index}
             >
               <Megaphone className="size-3.5 text-gold shrink-0 hidden sm:inline-block" />
@@ -76,7 +75,7 @@ export function AnnouncementBar() {
         {/* Right: Location Badge */}
         <div className="hidden lg:flex items-center gap-1.5 shrink-0 text-background/70 text-xs">
           <MapPin className="size-3.5 text-gold shrink-0" />
-          <span>{lang === "ne" ? "काठमाडौँ, नेपाल" : "Kathmandu, Nepal"}</span>
+          <span>{lang === "ne" ? "न्यु बनेस्वर, काठमाडौँ, नेपाल" : "New Baneshwor, Kathmandu, Nepal"}</span>
         </div>
       </div>
     </div>

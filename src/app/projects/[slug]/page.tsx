@@ -71,8 +71,8 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      {/* METRICS & SPECS STRIP */}
-      <section className="border-y border-border bg-card shadow-soft">
+      {/* METRICS & SPECS STRIP (Sticky to top while scrolling) */}
+      <section className="sticky top-16 sm:top-20 z-30 border-y border-border bg-card/95 backdrop-blur-xl shadow-sm transition-all duration-300">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 py-6 grid grid-cols-2 sm:grid-cols-4 gap-6">
           <div className="flex items-center gap-3">
             <Briefcase className="size-5 text-gold shrink-0" />
@@ -158,8 +158,8 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
 
-          {/* Project Details Sidebar */}
-          <aside className="rounded-3xl bg-card border border-border p-8 shadow-soft sticky top-24 space-y-6">
+          {/* Project Details Sidebar (Sticky while scrolling) */}
+          <aside className="rounded-3xl bg-card border border-border p-8 shadow-soft sticky top-36 sm:top-40 z-20 space-y-6">
             <h3 className="font-display text-xl font-bold text-foreground">{t.projects.details}</h3>
 
             <dl className="space-y-4 text-sm divide-y divide-border/60">

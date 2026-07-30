@@ -222,18 +222,18 @@ export default function HomePage() {
       {/* CTA */}
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-primary p-10 sm:p-16 text-center shadow-elegant">
-            <div className="absolute -top-20 -right-20 size-72 rounded-full bg-gold/30 blur-3xl" />
-            <div className="absolute -bottom-20 -left-20 size-72 rounded-full bg-primary-glow/40 blur-3xl" />
-            <div className="relative">
-              <h2 className="font-display text-4xl sm:text-5xl font-bold text-primary-foreground text-balance">
+          <div className="relative overflow-hidden rounded-3xl bg-foreground text-white p-10 sm:p-16 text-center shadow-elegant border border-white/10">
+            <div className="absolute -top-20 -right-20 size-72 rounded-full bg-gold/20 blur-3xl" />
+            <div className="absolute -bottom-20 -left-20 size-72 rounded-full bg-gold/10 blur-3xl" />
+            <div className="relative z-10">
+              <h2 className="font-display text-4xl sm:text-5xl font-bold text-white text-balance">
                 {t.home.ctaTitle}
               </h2>
-              <p className="mt-4 text-primary-foreground/85 max-w-2xl mx-auto text-lg">
+              <p className="mt-4 text-white/85 max-w-2xl mx-auto text-lg">
                 {t.home.ctaBody}
               </p>
               <Link href="/contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-8 py-4 text-sm font-semibold text-gold-foreground shadow-gold hover:-translate-y-0.5 transition-smooth"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-8 py-4 text-sm font-bold text-gold-foreground shadow-gold hover:-translate-y-0.5 transition-smooth"
               >
                 {t.common.requestQuote} <ArrowRight className="size-4" />
               </Link>

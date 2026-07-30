@@ -89,9 +89,9 @@
 }
 
 @layer utilities {
-  .bg-gradient-hero { background-image: var(--gradient-hero); }
-  .bg-gradient-primary { background-image: var(--gradient-primary); }
-  .bg-gradient-gold { background-image: var(--gradient-gold); }
+  .bg-gradient-hero { background-image: var(--gradient-hero); color: #ffffff; }
+  .bg-gradient-primary { background-image: var(--gradient-primary); color: #ffffff; }
+  .bg-gradient-gold { background-image: var(--gradient-gold); color: var(--gold-foreground); }
   .shadow-elegant { box-shadow: var(--shadow-elegant); }
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-gold { box-shadow: var(--shadow-gold); }

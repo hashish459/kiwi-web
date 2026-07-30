@@ -1,13 +1,10 @@
 "use client";
 import Link from "next/link";
-
 import { ArrowRight, Check } from "lucide-react";
 import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
 import { services } from "@/data/services";
 import { useLang } from "@/i18n/LanguageProvider";
-
-
 
 export default function ServicesPage() {
   const { lang, t } = useLang();
@@ -56,14 +53,14 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <Link href={`/services/${s.slug }`}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft hover:-translate-y-0.5 transition-smooth"
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Link href={`/services/${s.slug}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-bold text-white shadow-soft hover:bg-gold hover:text-gold-foreground hover:-translate-y-0.5 transition-smooth"
                   >
                     {t.common.learnMore} <ArrowRight className="size-4" />
                   </Link>
                   <Link href="/contact"
-                    className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-smooth"
+                    className="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-smooth text-sm"
                   >
                     {t.common.enquire}
                   </Link>

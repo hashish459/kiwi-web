@@ -6,6 +6,7 @@ export const dict = {
       home: "Home",
       services: "Services",
       projects: "Projects",
+      gallery: "Gallery",
       about: "About",
       contact: "Contact",
       quote: "Enquiry",
@@ -43,7 +44,7 @@ export const dict = {
       terms: "Terms & Conditions",
       tagline:
         "Crafting unforgettable culinary experiences across Nepal — from corporate canteens to grand celebrations.",
-      madeIn: "Made with care in Kathmandu",
+      madeIn: "Developed By ATnT",
     },
     testimonials: {
       eyebrow: "Client love",
@@ -137,12 +138,24 @@ export const dict = {
       sendButton: "Send enquiry",
       thankYou: "Thank you — we'll be in touch!",
     },
+    gallery: {
+      eyebrow: "Media Showcase",
+      title: "Moments from our kitchens, canteens & events.",
+      sub: "Explore high-definition photos and video highlights of our catering operations, wedding banquets, and corporate canteens across Nepal.",
+      filterAll: "All Media",
+      filterPhotos: "Photos",
+      filterVideos: "Videos",
+      filterCatering: "Catering",
+      filterCanteen: "Canteen",
+      filterHospitality: "Hospitality & Events",
+    },
   },
   ne: {
     nav: {
       home: "गृह",
       services: "सेवाहरू",
       projects: "परियोजनाहरू",
+      gallery: "ग्यालरी",
       about: "हाम्रोबारे",
       contact: "सम्पर्क",
       quote: "सोधपुछ",
@@ -180,7 +193,7 @@ export const dict = {
       terms: "नियम तथा सर्तहरू",
       tagline:
         "नेपालभर अविस्मरणीय खानपान अनुभव — कर्पोरेट क्यान्टिनदेखि भव्य उत्सवसम्म।",
-      madeIn: "काठमाडौंमा मायाका साथ बनाइएको",
+      madeIn: "Developed by ATnT",
     },
     testimonials: {
       eyebrow: "ग्राहकको माया",
@@ -273,6 +286,17 @@ export const dict = {
       messagePlaceholder: "मिति, पाहुना संख्या, स्थान, योजना…",
       sendButton: "सोधपुछ पठाउनुहोस्",
       thankYou: "धन्यवाद — हामी चाँडै सम्पर्क गर्नेछौं!",
+    },
+    gallery: {
+      eyebrow: "मिडिया सङ्ग्रह",
+      title: "हाम्रा भान्सा, क्यान्टिन र उत्सवका सुन्दर क्षणहरू।",
+      sub: "नेपालभरका हाम्रा क्याटरिङ सञ्चालन, विवाह भोज र कर्पोरेट क्यान्टिनका उच्च-गुणस्तरका फोटो र भिडियोहरू हेर्नुहोस्।",
+      filterAll: "सबै मिडिया",
+      filterPhotos: "फोटोहरू",
+      filterVideos: "भिडियोहरू",
+      filterCatering: "क्याटरिङ",
+      filterCanteen: "क्यान्टिन",
+      filterHospitality: "आतिथ्य र कार्यक्रम",
     },
   },
 };

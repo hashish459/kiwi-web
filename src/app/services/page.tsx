@@ -13,7 +13,7 @@ export default function ServicesPage() {
   return (
     <>
       <section className="py-20 sm:py-28 bg-gradient-to-b from-accent/30 to-background">
-        <div className="mx-auto max-w-5xl px-6 sm:px-8 text-center">
+        <div className="mx-auto max-w-5xl px-6 sm:px-8 text-center animate-fade-up">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t.services.eyebrow}</span>
           <h1 className="mt-3 font-display text-5xl sm:text-6xl font-bold text-foreground text-balance">
             {t.services.title}
@@ -27,7 +27,7 @@ export default function ServicesPage() {
           {services.map((s, i) => (
             <article
               key={s.slug}
-              className={`grid lg:grid-cols-2 gap-10 items-center ${i % 2 === 1 ? "lg:[&>div:first-child]:order-2" : ""}`}
+              className={`grid lg:grid-cols-2 gap-10 items-center hover-glow-card rounded-3xl p-6 sm:p-8 bg-card border border-border ${i % 2 === 1 ? "lg:[&>div:first-child]:order-2" : ""}`}
             >
               <div className="relative">
                 <div className="rounded-3xl overflow-hidden shadow-elegant aspect-[5/4]">

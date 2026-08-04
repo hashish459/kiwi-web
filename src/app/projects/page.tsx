@@ -40,7 +40,7 @@ export default function ProjectsPage() {
     <>
       {/* HERO HEADER */}
       <section className="py-20 sm:py-24 bg-gradient-to-b from-accent/30 to-background">
-        <div className="mx-auto max-w-5xl px-6 sm:px-8 text-center">
+        <div className="mx-auto max-w-5xl px-6 sm:px-8 text-center animate-fade-up">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t.projects.eyebrow}</span>
           <h1 className="mt-3 font-display text-5xl sm:text-6xl font-bold text-foreground text-balance">
             {t.projects.title}
@@ -132,7 +132,7 @@ export default function ProjectsPage() {
                 <Link
                   key={p.slug}
                   href={`/projects/${p.slug}`}
-                  className="group rounded-3xl overflow-hidden bg-card border border-border shadow-soft hover:shadow-elegant transition-smooth flex flex-col justify-between"
+                  className="group rounded-3xl overflow-hidden bg-card border border-border shadow-soft hover-glow-card flex flex-col justify-between"
                 >
                   <div>
                     <div className="relative aspect-[16/10] overflow-hidden">

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
-import logo from "@/assets/logo.png";
+import logoBrand from "@/assets/logo-brand.png";
 
 export function Footer() {
   const { t } = useLang();
@@ -11,8 +11,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 sm:px-8 py-16 grid gap-12 md:grid-cols-5">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <span className="size-14 rounded-xl bg-white flex items-center justify-center p-2">
-              <img src={logo.src} alt="Kiwi Hospitality logo" className="size-full object-contain" />
+            <span className="size-14 rounded-xl bg-white flex items-center justify-center p-2 shadow-xs">
+              <img src={logoBrand.src} alt="Kiwi Hospitality logo" className="size-full object-contain" />
             </span>
             <div>
               <p className="font-display text-xl font-bold">Kiwi Hospitality</p>
@@ -33,6 +33,7 @@ export function Footer() {
             <li><Link href="/" className="hover:text-gold transition-smooth">{t.nav.home}</Link></li>
             <li><Link href="/services" className="hover:text-gold transition-smooth">{t.nav.services}</Link></li>
             <li><Link href="/projects" className="hover:text-gold transition-smooth">{t.nav.projects}</Link></li>
+            <li><Link href="/gallery" className="hover:text-gold transition-smooth">{t.nav.gallery}</Link></li>
             <li><Link href="/about" className="hover:text-gold transition-smooth">{t.nav.about}</Link></li>
             <li><Link href="/faq" className="hover:text-gold transition-smooth">FAQ</Link></li>
             <li><Link href="/contact" className="hover:text-gold transition-smooth">{t.nav.contact}</Link></li>

@@ -92,17 +92,17 @@ export default function HomePage() {
             <ul className="mt-7 space-y-3">
               {(lang === "ne"
                 ? [
-                    "सरकारबाट दर्ता र VAT अनुपालन",
-                    "प्रशिक्षित चेफ र वर्दीधारी सेवा कर्मचारी",
-                    "अनुकूलित मेनु — नेपाली, भारतीय र महादेशीय",
-                    "पारदर्शी मूल्य, समयमै वितरण",
-                  ]
+                  "सरकारबाट दर्ता र VAT अनुपालन",
+                  "प्रशिक्षित चेफ र वर्दीधारी सेवा कर्मचारी",
+                  "अनुकूलित मेनु — नेपाली, भारतीय र महादेशीय",
+                  "पारदर्शी मूल्य, समयमै वितरण",
+                ]
                 : [
-                    "Government-registered & VAT compliant",
-                    "Trained chefs and uniformed service staff",
-                    "Custom menus — Nepali, Indian & Continental",
-                    "Transparent pricing, on-time delivery",
-                  ]
+                  "Government-registered & VAT compliant",
+                  "Trained chefs and uniformed service staff",
+                  "Custom menus — Nepali, Indian & Continental",
+                  "Transparent pricing, on-time delivery",
+                ]
               ).map((tx) => (
                 <li key={tx} className="flex items-start gap-3 text-foreground/85">
                   <CheckCircle2 className="size-5 text-primary mt-0.5 shrink-0" />
@@ -121,7 +121,7 @@ export default function HomePage() {
             ].map((c) => (
               <div
                 key={c.label}
-                className="rounded-2xl bg-card p-6 shadow-soft border border-border hover:shadow-elegant hover:-translate-y-1 transition-smooth"
+                className="rounded-2xl bg-card p-6 shadow-soft border border-border hover-glow-card"
               >
                 <c.icon className="size-7 text-primary" />
                 <p className="mt-4 font-display text-xl font-bold text-foreground">{c.label}</p>
@@ -151,7 +151,7 @@ export default function HomePage() {
             {services.map((s) => (
               <Link key={s.slug}
                 href={`/services/${s.slug}`}
-                className="group rounded-2xl overflow-hidden bg-card border border-border shadow-soft hover:shadow-elegant transition-smooth block"
+                className="group rounded-2xl overflow-hidden bg-card border border-border shadow-soft hover-glow-card block"
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
@@ -190,26 +190,69 @@ export default function HomePage() {
 
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {[
-              { src: gWedding, alt: "Wedding catering setup", cls: "row-span-2 aspect-[3/4] md:aspect-auto" },
-              { src: gCanteen, alt: "Corporate canteen meal service", cls: "aspect-square" },
-              { src: gEvents, alt: "Live event coordination", cls: "aspect-square" },
-              { src: gFestival, alt: "Festival catering at scale", cls: "col-span-2 aspect-[2/1]" },
-              { src: gResort, alt: "Resort hospitality operations", cls: "aspect-square" },
-              { src: gManagement, alt: "Trained service brigade", cls: "aspect-square" },
-              { src: gProjectCanteen, alt: "Industrial canteen kitchen", cls: "col-span-2 md:col-span-1 aspect-[2/1] md:aspect-square" },
+              {
+                src: gWedding,
+                alt: lang === "ne" ? "विवाह क्याटरिङ सेटअप" : "Wedding catering setup",
+                href: "/projects/shrestha-wedding-2025",
+                cls: "row-span-2 aspect-[3/4] md:aspect-auto",
+              },
+              {
+                src: gCanteen,
+                alt: lang === "ne" ? "कर्पोरेट क्यान्टिन खाना सेवा" : "Corporate canteen meal service",
+                href: "/projects/himalayan-tech-canteen",
+                cls: "aspect-square",
+              },
+              {
+                src: gEvents,
+                alt: lang === "ne" ? "लाइभ इभेन्ट समन्वय" : "Live event coordination",
+                href: "/projects/annapurna-foundation-gala-2025",
+                cls: "aspect-square",
+              },
+              {
+                src: gFestival,
+                alt: lang === "ne" ? "चाडपर्व तथा ठूला उत्सव क्याटरिङ" : "Festival catering at scale",
+                href: "/projects/annapurna-foundation-gala-2025",
+                cls: "col-span-2 aspect-[2/1]",
+              },
+              {
+                src: gResort,
+                alt: lang === "ne" ? "रिसोर्ट आतिथ्य सञ्चालन" : "Resort hospitality operations",
+                href: "/projects/yeti-resorts-operations",
+                cls: "aspect-square",
+              },
+              {
+                src: gManagement,
+                alt: lang === "ne" ? "प्रशिक्षित सेवा टोली" : "Trained service brigade",
+                href: "/services/outsourcing",
+                cls: "aspect-square",
+              },
+              {
+                src: gProjectCanteen,
+                alt: lang === "ne" ? "औद्योगिक क्यान्टिन किचन" : "Industrial canteen kitchen",
+                href: "/projects/himalayan-tech-canteen",
+                cls: "col-span-2 md:col-span-1 aspect-[2/1] md:aspect-square",
+              },
             ].map((img, i) => (
-              <figure key={i} className={`group relative overflow-hidden rounded-2xl bg-muted ${img.cls}`}>
+              <Link
+                key={i}
+                href={img.href}
+                className={`group relative overflow-hidden rounded-2xl bg-muted block shadow-soft hover:shadow-elegant transition-smooth ${img.cls}`}
+              >
                 <img
                   src={(img.src as any).src || (img.src as any)}
                   alt={img.alt}
                   loading="lazy"
                   className="size-full object-cover group-hover:scale-110 transition-smooth duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-smooth" />
-                <figcaption className="absolute bottom-3 left-3 right-3 text-background text-xs font-medium opacity-0 group-hover:opacity-100 transition-smooth">
-                  {img.alt}
-                </figcaption>
-              </figure>
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-smooth flex flex-col justify-end p-4">
+                  <div className="flex items-center justify-between gap-2 text-white">
+                    <span className="text-xs font-semibold drop-shadow-sm">{img.alt}</span>
+                    <span className="size-7 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0 group-hover:bg-gold group-hover:text-gold-foreground transition-smooth">
+                      <ArrowRight className="size-3.5" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>

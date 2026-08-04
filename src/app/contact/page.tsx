@@ -167,16 +167,26 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 grid lg:grid-cols-5 gap-12">
+      <section className="py-20 sm:py-28 bg-gradient-to-b from-accent/30 to-background animate-in fade-in duration-700">
+        <div className="mx-auto max-w-5xl px-6 sm:px-8 text-center animate-fade-up">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t.contact.eyebrow}</span>
+          <h1 className="mt-3 font-display text-5xl sm:text-6xl font-bold text-foreground text-balance">
+            {t.contact.title}
+          </h1>
+          <p className="mt-5 text-lg text-muted-foreground max-w-2xl mx-auto">{t.contact.sub}</p>
+        </div>
+      </section>
+
+      <section className="pb-24 animate-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-backwards">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 grid lg:grid-cols-5 gap-12 items-start">
           {/* Left Contact Details */}
           <div className="lg:col-span-2">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               {t.contact.eyebrow}
             </span>
-            <h1 className="mt-3 font-display text-5xl sm:text-6xl font-bold text-foreground text-balance">
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-foreground">
               {t.contact.title}
-            </h1>
+            </h2>
             <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
               {t.contact.sub}
             </p>
@@ -223,7 +233,7 @@ export default function ContactPage() {
           <form
             noValidate
             onSubmit={onSubmit}
-            className="lg:col-span-3 rounded-3xl border border-border bg-card p-7 sm:p-10 shadow-elegant space-y-5"
+            className="lg:col-span-3 rounded-3xl border border-border bg-card p-7 sm:p-10 shadow-elegant hover-glow-card transition-all duration-500 space-y-5"
           >
             <div className="grid sm:grid-cols-2 gap-5">
               <Field

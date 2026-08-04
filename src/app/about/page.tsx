@@ -50,7 +50,7 @@ export default function AboutPage() {
     <>
       {/* HERO */}
       <section className="py-20 sm:py-28 bg-gradient-to-b from-accent/30 to-background">
-        <div className="mx-auto max-w-5xl px-6 sm:px-8 text-center">
+        <div className="mx-auto max-w-5xl px-6 sm:px-8 text-center animate-fade-up">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t.about.eyebrow}</span>
           <h1 className="mt-3 font-display text-5xl sm:text-6xl font-bold text-foreground text-balance">
             {t.about.title}
@@ -75,13 +75,13 @@ export default function AboutPage() {
               {t.home.aboutBody}
             </p>
             <div className="mt-8 grid sm:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-card border border-border shadow-soft">
+              <div className="p-5 rounded-2xl bg-card border border-border shadow-soft hover-glow-card">
                 <p className="font-display text-3xl font-bold text-primary">100%</p>
                 <p className="text-xs uppercase tracking-wider text-muted-foreground mt-1">
                   {lang === "ne" ? "स्थानिय सामग्री" : "Locally Sourced Ingredients"}
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-card border border-border shadow-soft">
+              <div className="p-5 rounded-2xl bg-card border border-border shadow-soft hover-glow-card">
                 <p className="font-display text-3xl font-bold text-primary">HACCP</p>
                 <p className="text-xs uppercase tracking-wider text-muted-foreground mt-1">
                   {lang === "ne" ? "खाद्य सुरक्षा प्रमाणित" : "Food Safety Certified"}
@@ -121,7 +121,7 @@ export default function AboutPage() {
             {values.map((v) => (
               <div
                 key={v.title}
-                className="rounded-2xl bg-card border border-border p-7 shadow-soft hover:shadow-elegant hover:-translate-y-1 transition-smooth"
+                className="rounded-2xl bg-card border border-border p-7 shadow-soft hover-glow-card"
               >
                 <span className="size-12 rounded-xl bg-gradient-gold flex items-center justify-center shadow-soft">
                   <v.icon className="size-5 text-gold-foreground" />
@@ -145,7 +145,7 @@ export default function AboutPage() {
           </div>
           <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
             {team.map((m) => (
-              <div key={m.name} className="rounded-2xl bg-card border border-border overflow-hidden shadow-soft hover:shadow-elegant hover:-translate-y-1 transition-smooth flex flex-col justify-between">
+              <div key={m.name} className="rounded-2xl bg-card border border-border overflow-hidden shadow-soft hover-glow-card flex flex-col justify-between">
                 <div>
                   <div className="aspect-[4/3] bg-gradient-to-b from-accent/50 via-secondary/70 to-muted/90 flex flex-col items-center justify-center relative border-b border-border/40 group">
                     <div className="size-20 rounded-full bg-background border border-border shadow-soft flex items-center justify-center text-muted-foreground group-hover:scale-105 transition-smooth">

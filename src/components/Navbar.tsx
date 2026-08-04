@@ -47,6 +47,7 @@ export function Navbar() {
     { href: "/", label: t.nav.home },
     { href: "/services", label: t.nav.services },
     { href: "/projects", label: t.nav.projects },
+    { href: "/gallery", label: t.nav.gallery },
     { href: "/about", label: t.nav.about },
     { href: "/faq", label: "FAQ" },
     { href: "/contact", label: t.nav.contact },

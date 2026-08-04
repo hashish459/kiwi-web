@@ -3,14 +3,72 @@ import fs from "fs";
 import path from "path";
 import nodemailer from "nodemailer";
 
+// --- IN-MEMORY RATE LIMITER (DoS / Spam Protection) ---
+const rateLimitMap = new Map<string, { count: number; expiresAt: number }>();
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+const MAX_REQUESTS_PER_WINDOW = 5;
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const record = rateLimitMap.get(ip);
+
+  if (!record || now > record.expiresAt) {
+    rateLimitMap.set(ip, { count: 1, expiresAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+
+  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
+    return false;
+  }
+
+  record.count += 1;
+  return true;
+}
+
+// --- INPUT SANITIZATION (XSS & HTML Injection Defense) ---
+function sanitizeInput(str: string): string {
+  if (!str) return "";
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;")
+    .replace(/\//g, "&#x2F;")
+    .trim();
+}
+
 export async function POST(request: Request) {
   try {
+    // 1. IP & Rate Limiting Check
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0] || "127.0.0.1";
+    if (!checkRateLimit(ip)) {
+      return NextResponse.json(
+        { error: "Too many submission attempts. Please wait a minute before trying again." },
+        { status: 429 }
+      );
+    }
+
+    // 2. Parse & Validate Payload
     const data = await request.json();
-    const { name, phone, email, service, message } = data;
+    const name = sanitizeInput(data.name || "");
+    const phone = sanitizeInput(data.phone || "");
+    const email = sanitizeInput(data.email || "");
+    const service = sanitizeInput(data.service || "");
+    const message = sanitizeInput(data.message || "");
 
     if (!name || !email || !message) {
       return NextResponse.json(
         { error: "Missing required fields (name, email, message)" },
+        { status: 400 }
+      );
+    }
+
+    // Email format validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(data.email)) {
+      return NextResponse.json(
+        { error: "Invalid email format" },
         { status: 400 }
       );
     }
@@ -32,9 +90,22 @@ export async function POST(request: Request) {
       },
     };
 
-    // 1. DEDICATED CLIENT SUBDIRECTORY INSIDE submissions/[client_name_slug]/
-    const safeName = (name || "client").replace(/[^a-z0-9]/gi, "_").toLowerCase();
-    const clientDir = path.join(process.cwd(), "submissions", safeName);
+    // 3. DIRECTORY TRAVERSAL SANITIZATION & LOCAL STORAGE
+    // Strictly sanitize client folder name to prevent path traversal attacks (e.g., ../../)
+    const safeName = name
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]/gi, "_")
+      .replace(/_+/g, "_")
+      .substring(0, 40) || "client";
+
+    const baseSubmissionsDir = path.join(process.cwd(), "submissions");
+    const clientDir = path.join(baseSubmissionsDir, safeName);
+
+    // Verify resolving path remains inside baseSubmissionsDir (Directory Traversal Integrity check)
+    if (!clientDir.startsWith(baseSubmissionsDir)) {
+      return NextResponse.json({ error: "Invalid client name format" }, { status: 400 });
+    }
+
     if (!fs.existsSync(clientDir)) {
       fs.mkdirSync(clientDir, { recursive: true });
     }
@@ -94,7 +165,7 @@ export async function POST(request: Request) {
 </html>`;
     fs.writeFileSync(htmlPath, htmlContent, "utf8");
 
-    // 2. AUTO-SEND EMAIL BEHIND THE SCENES IF SMTP CREDS ARE SET
+    // 4. AUTO-SEND EMAIL BEHIND THE SCENES IF SMTP CREDS ARE SET
     let emailSent = false;
     const smtpHost = process.env.SMTP_HOST;
     const smtpUser = process.env.SMTP_USER;
@@ -125,8 +196,6 @@ export async function POST(request: Request) {
       } catch (smtpErr) {
         console.error("[API /api/contact] SMTP auto-send error (submission saved locally):", smtpErr);
       }
-    } else {
-      console.log(`[API /api/contact] Submission saved to ${clientDir}. Define SMTP_USER & SMTP_PASS in .env to enable automatic SMTP emails.`);
     }
 
     return NextResponse.json({
@@ -141,7 +210,7 @@ export async function POST(request: Request) {
   } catch (error: any) {
     console.error("[API /api/contact] Error processing submission:", error);
     return NextResponse.json(
-      { error: "Internal Server Error", message: error.message },
+      { error: "Internal Server Error" },
       { status: 500 }
     );
   }

@@ -4,32 +4,32 @@ import t3 from "@/assets/team-3.jpg";
 
 export const team = [
   {
-    name: "Bibek Adhikari",
-    nameNe: "विवेक अधिकारी",
-    role: { en: "Founder & Managing Director", ne: "संस्थापक तथा प्रबन्ध निर्देशक" },
+    name: "Mrs. M. Karki",
+    nameNe: "श्रीमती एम. कार्की",
+    role: { en: "Chairperson", ne: "अध्यक्ष" },
     bio: {
-      en: "A decade in hotel operations across Kathmandu and Pokhara. Bibek leads vision and client partnerships.",
-      ne: "काठमाडौं र पोखराका होटल सञ्चालनमा एक दशक अनुभव। विवेकले दृष्टिकोण र ग्राहक साझेदारी नेतृत्व गर्छन्।",
+      en: "A decade in hotel operations across Kathmandu and Pokhara. Mrs. Karki leads vision and client partnerships.",
+      ne: "काठमाडौं र पोखराका होटल सञ्चालनमा एक दशक अनुभव। श्रीमती कार्कीले दृष्टिकोण र ग्राहक साझेदारी नेतृत्व गर्छिन्।",
     },
     image: (t1 as any),
   },
   {
-    name: "Sneha Tamang",
-    nameNe: "स्नेहा तामाङ",
-    role: { en: "Director of Operations", ne: "सञ्चालन निर्देशक" },
+    name: "Mr. Dinesh J. Thapa",
+    nameNe: "श्री. दिनेश ज. थापा",
+    role: { en: "Managing Director", ne: "प्रबन्ध निर्देशक" },
     bio: {
-      en: "Master logistician — Sneha turns multi-venue events and 5,000-meal canteens into smooth daily routines.",
-      ne: "विशेषज्ञ व्यवस्थापक — स्नेहाले बहु-स्थल कार्यक्रम र ठूला क्यान्टिनलाई सहज दैनिकीमा परिणत गर्छिन्।",
+      en: "Master logistician — Dinesh turns multi-venue events and 5,000-meal canteens into smooth daily routines.",
+      ne: "विशेषज्ञ व्यवस्थापक — दिनेशले बहु-स्थल कार्यक्रम र ठूला क्यान्टिनलाई सहज दैनिकीमा परिणत गर्छन्।",
     },
     image: (t2 as any),
   },
   {
-    name: "Chef Manish Rai",
-    nameNe: "चेफ मनिष राई",
-    role: { en: "Executive Chef", ne: "कार्यकारी चेफ" },
+    name: "Mr. Dinesh Katwal",
+    nameNe: "श्री. दिनेश कटुवाल",
+    role: { en: "Managing Director", ne: "कार्यकारी निर्देशक" },
     bio: {
-      en: "Trained in Bangkok and Mumbai, Manish blends Nepali tradition with modern technique across every menu.",
-      ne: "बैंकक र मुम्बईमा प्रशिक्षित मनिषले हरेक मेनुमा नेपाली परम्परा र आधुनिक प्रविधि जोड्छन्।",
+      en: "Trained in Bangkok and Mumbai, Dinesh blends Nepali tradition with modern technique across every menu.",
+      ne: "बैंकक र मुम्बईमा प्रशिक्षित दिनेशले हरेक मेनुमा नेपाली परम्परा र आधुनिक प्रविधि जोड्छन्।",
     },
     image: (t3 as any),
   },
